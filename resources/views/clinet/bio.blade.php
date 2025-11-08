@@ -79,7 +79,7 @@
 
   <div class="form-container">
     <h2>Enter Your Details</h2>
-    <form method="post" action="{{ route('storeUser') }}">
+    <form method="post" action="{{ route('storeUser') }}" enctype="multipart/form-data">
     @csrf
       <div class="form-group">
         <label for="fname">First Name</label>
@@ -101,6 +101,14 @@
         <label for="age">Age</label>
         <input type="number" value="{{ old('age') }}" name="age" id="age" placeholder="Enter age">
         @error('age')
+            <div class="text-danger" style="color: red; font-size: 14px;">{{ $message }}</div>
+        @enderror
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Upload Photo</label>
+        <input type="file" class="w-full border border-gray-300 rounded-md p-2 focus:ring focus:ring-blue-300" name="photo" id="photo">
+        @error('photo')
             <div class="text-danger" style="color: red; font-size: 14px;">{{ $message }}</div>
         @enderror
       </div>

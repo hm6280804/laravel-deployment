@@ -29,6 +29,10 @@ Route::get('/teas/{id}', function ($id) {
     return view('teas.teaDetails', ['teas' => $teas[$id - 1]]);
 });
 
-// Route::get('/home', [HomeController::class, 'index'])->name('home');
-// Route::get('/bio-data', [HomeController::class, 'about'])->name('bioData');
-// Route::post('/store-user', [HomeController::class, 'store'])->name('storeUser');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/bio-data', [HomeController::class, 'about'])->name('bioData');
+Route::post('/store-user', [HomeController::class, 'store'])->name('storeUser');
+Route::get('/edit-info/{id}', [HomeController::class,'editInfo'])->name('editInfo');
+Route::post('/edit-info-submit/{id}', [HomeController::class,'editInfoSubmit'])->name('editInfoSubmit');
+Route::delete('/delete-User-Info/{id}', [HomeController::class,'deleteInfo'])->name('deleteUserInfo');
+
